@@ -9,18 +9,19 @@ class Solution:
         res = 0
         def dfs(node):
             nonlocal res
-            if not node: return True
-            
+            if not node: return None
+
             left = dfs(node.left)
             right = dfs(node.right)
             
-            if not left or not right: return False
-            if node.left and node.left.val != node.val: return False
-            if node.right and node.right.val != node.val: return False
-
+            if (left == False or right == False or 
+                left != None and node.val != node.left.val or 
+                right != None and node.val != node.right.val):
+                return False
+        
             res += 1
             return True
             
         dfs(root)
         return res
-        
+
