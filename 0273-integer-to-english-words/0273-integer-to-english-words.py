@@ -12,12 +12,12 @@ class Solution:
             if number < 100: return [bellow100[number // 10]] + helper(number % 10)
             return [bellow20[number // 100], "Hundred"] + helper(number % 100)
     
-        res = deque()
-        for u in unit:
-            part = num % 1000
+        res = []
+        for unit in unit:
+            chunk = num % 1000
             num = num // 1000
 
-            if part:
-                res.appendleft(" ".join(helper(part) + ([u] if u else [])))
+            if chunk:
+                res = helper(chunk) + ([unit] if unit else []) + res
         return " ".join(res)
 
