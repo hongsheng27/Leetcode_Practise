@@ -1,0 +1,35 @@
+Integer to English Words
+
+題目概述：
+把一個非負整數轉成英文唸法，例如 1234567 => "One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven"。
+
+解題邏輯：
+英文唸數字是 3 位一組，每組都是 0 到 999，只差後面加的單位（Thousand、Million、Billion）。
+寫一個 helper(n) 專門處理 0 到 999，回傳單字的 list：
+n == 0 => []，什麼都不說
+n < 20 => 直接查表（0 到 19 放在同一張表，10 到 19 就不用特別處理）
+n < 100 => 十位 + helper(個位)
+其他 => 百位 + "Hundred" + helper(後兩位)
+外面的迴圈照單位走：chunk = num % 1000，num //= 1000。chunk 不是 0 才加上 helper(chunk) 和單位，整組都是 0 就跳過（避免 One Million Thousand）。
+因為從低位做起，所以新的結果要接在前面。最後用 " ".join 一次接起來。
+num == 0 一開始就回傳 "Zero"。
+
+pattern：規則看起來很亂時，先找重複的單位（這題是 3 位一組），把單位寫成 helper，外面只負責切組和加單位。跟 12 Integer to Roman「每一位套同一套規則」是同一個想法。
+
+踩過的坑：
+
+一位一位處理寫得下去嗎？10 到 19 是特殊規則
+很難。10 到 19 要兩位一起看，讀到 1 時還要偷看下一位；0 會 KeyError；整組都是 0 時還會多加單位。
+改成 3 位一組加 helper，把 0 到 19 放進同一張表，三個問題都解決了。
+為什麼結果會多出空白？
+helper 少了 n == 0 => []，0 變成 [""]。join 會在每兩個元素之間放分隔，空字串也算一個元素，所以 "Twenty" 和 "" 之間也會放一個空白，變成 "Twenty "。
+要回傳 []，不要回傳 [""]，從源頭就不要把空字串放進 list。
+join 怎麼用？
+分隔字串.join(字串 list)，分隔只會放在中間，頭尾不放。0 個元素 => ""，1 個元素 => 自己。元素一定要是字串，int 要先轉 str。
+我的版本和參考版本差在哪？
+邏輯一樣。for u in unit 不用自己維護 index，單位和迴圈綁在一起，比 while 加 i 乾淨。面試時用自己推出來的結構最不容易忘。
+變數叫 chunk 還是 part？
+chunk 比較好，表示「固定大小的一塊」，說得出是怎麼切出來的；part 比較籠統。
+
+複雜度：
+O(1) time / O(1) space（最多 10 位數、4 組）
