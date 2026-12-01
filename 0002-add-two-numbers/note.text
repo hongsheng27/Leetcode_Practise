@@ -1,0 +1,26 @@
+Add Two Numbers
+
+題目概述：
+兩個 linked list 由低位到高位存兩個數字，每個節點一位數。把兩數相加，用同樣的格式回傳結果。
+
+解題邏輯：
+用 dummy + tail 一個一個建新的 list。
+while l1 or l2 or carry：
+val1 = l1.val if l1 else 0（短的 list 走完之後就當成 0，長度不同也不用另外處理）
+total = val1 + val2 + carry
+digit = total % 10 => 這一位要寫的數字，建成新的節點接到 tail 後面
+carry = total // 10 => 進位，帶到下一位
+l1、l2 有下一個就往下走
+回傳 dummy.next。
+
+迴圈條件一定要加 carry：像 99 + 1，兩條 list 都走完了，還剩 carry = 1，要再建一個節點，答案才會是 100。
+
+踩過的坑：
+
+變數叫 quot 還是 carry？
+carry 比較好。命名要說「它代表什麼」，不是「它怎麼算出來的」。
+total // 10 在數學上是商（quotient），但在加法裡它的用途是進位（carry）。
+同樣的道理，total % 10 取名叫 digit，而不是 rem。
+
+複雜度：
+O(max(m, n)) time / O(1) 額外空間（不算回傳的 list）
