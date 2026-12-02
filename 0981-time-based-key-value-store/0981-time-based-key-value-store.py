@@ -9,16 +9,16 @@ class TimeMap:
 
     def get(self, key: str, timestamp: int) -> str:
         if key not in self.storage: return ""
-        machine = self.storage[key]
+        pairs = self.storage[key]
         l = 0
-        r = len(machine) - 1
+        r = len(pairs) - 1
         while l <= r:
             m = (l + r) // 2
-            if int(machine[m][0]) <= timestamp:
+            if pairs[m][0] <= timestamp:
                 l = m + 1
             else:
                 r = m - 1
-        return machine[r][1] if r >= 0 else ""
+        return pairs[r][1] if r >= 0 else ""
 
 
         
