@@ -1,24 +1,26 @@
 class TimeMap:
     def __init__(self):
-        self.storage = defaultdict(list) # {"foo": [(1, "bar")]}
+        self.storage = {} # {"foo": (1, "bar")}
 
     def set(self, key: str, value: str, timestamp: int) -> None:
+        if key not in self.storage:
+            self.storage[key] = []
         self.storage[key].append((timestamp, value))
 
     def get(self, key: str, timestamp: int) -> str:
-        if key in self.storage:
-            l = 0
-            r = len(self.storage[key]) - 1
-            while l <= r:
-                m = (l + r) // 2
-                if self.storage[key][m][0] <= timestamp:
-                    l = m + 1
-                else:
-                    r = m - 1
-            return "" if r < 0 else self.storage[key][r][1]
+        if key not in self.storage: return ""
+        machine = self.storage[key]
+        l = 0
+        r = len(machine) - 1
+        while l <= r:
+            m = (l + r + 1) // 2
+            if int(machine[m][0]) <= timestamp:
+                l = m + 1
+            else:
+                r = m - 1
+        return machine[r][1] if r >= 0 else ""
 
-        else:
-            return ""
+
         
 
 
