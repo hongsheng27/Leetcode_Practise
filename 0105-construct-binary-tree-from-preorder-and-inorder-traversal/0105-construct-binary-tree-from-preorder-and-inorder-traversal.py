@@ -12,13 +12,11 @@ class Solution:
         p = 0
         def build(l, r):
             nonlocal p
-            if l > r: 
+            if l > r:
                 return None
-
             head = TreeNode(preorder[p])
             m = inorderIndex[preorder[p]]
             p += 1
-
             head.left = build(l, m - 1)
             head.right = build(m + 1, r)
             return head
