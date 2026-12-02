@@ -1,12 +1,11 @@
 class Solution:
     def getRow(self, rowIndex: int) -> list[int]:
-        # base case
         if rowIndex == 0: return [1]
-
-        prev_row = self.getRow(rowIndex - 1)
-        row = [1]
-        for i in range(len(prev_row) - 1):
-            row += [prev_row[i] + prev_row[i + 1]]
-        row += [1]
-        return row
-
+        dp = [1, 1]
+        for _ in range(rowIndex - 1):
+            ans = [1]
+            for i in range(1, len(dp)):
+                ans += [dp[i] + dp[i - 1]]
+            ans += [1]
+            dp = ans
+        return dp
