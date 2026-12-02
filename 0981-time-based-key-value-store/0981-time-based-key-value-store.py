@@ -13,7 +13,7 @@ class TimeMap:
         l = 0
         r = len(machine) - 1
         while l <= r:
-            m = (l + r + 1) // 2
+            m = (l + r) // 2
             if int(machine[m][0]) <= timestamp:
                 l = m + 1
             else:
