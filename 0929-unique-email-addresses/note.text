@@ -1,0 +1,19 @@
+929. Unique Email Addresses
+
+  題目概述：
+  每個 email 的 local name 裡，"." 要忽略，"+" 後面要丟掉，domain 不動。算正規化之後有幾個不同的 email。
+
+  解題邏輯：
+  先正規化，再丟進 set 去重複。
+  用 split('@') 拆成 local 和 domain；local 先用 split('+', 1)[0] 切掉 + 後面，再用 replace('.', '') 拿掉所有的點；
+  最後組成 local + '@' + domain 加進 set，回傳 len(seen)。
+  （跟 49 Group Anagrams 是同一個 pattern：先轉成標準形式，再用 set/dict 分組）
+
+  踩過的坑：
+  1. local + '@' + domain 的複雜度：字串是 immutable，每做一次 + 都會建一個新字串、複製兩邊的字元，
+     這裡做兩次 + → O(L + D) = O(m)。set.add 對字串要算 hash，也是 O(m)，不是 O(1)。
+  2. 需不需要改成 list + join：不需要。只有「同一個字串在迴圈裡越接越長」（s += c）才會變成 O(n²)；
+     這題每個 email 只拼固定 2 次，而且每一圈都是全新的字串，直接用 + 最好讀。
+
+  複雜度：
+  O(總字元數) time / O(總字元數) space
