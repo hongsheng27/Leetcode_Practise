@@ -20,5 +20,6 @@ class Solution:
                         if neis in visited: continue
                         q.append(neis)
                         visited.add(neis)
+                    board[key] = []
             steps += 1
         return 0
