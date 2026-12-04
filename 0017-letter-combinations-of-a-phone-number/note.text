@@ -1,0 +1,18 @@
+17. Letter Combinations of a Phone Number
+
+  題目概述：
+  給一串 2~9 的數字，回傳手機按鍵對應字母的所有組合（例如 "23" → ad, ae, af, bd, ...）。
+
+  解題邏輯：
+  backtracking：用一張表記錄每個數字對應哪些字母，dfs(i, path) 代表現在處理第 i 位。
+  i == len(digits) 時，代表每一位都選完了，就把 "".join(path) 收進 res；
+  否則把 digits[i] 對應的每個字母輪流 append → dfs(i+1) → pop，回來再試下一個字母。
+
+  踩過的坑：
+  1. 這是這題要的寫法嗎：是，標準 backtracking（append → 遞迴 → pop）。
+  2. 空字串：digits = "" 時 base case 一開始就成立，會回傳 [''] 而不是 []。
+     現在的限制是 1 <= digits.length <= 4，不會碰到，所以不用處理；
+     面試時可以先問面試官「可能是空字串嗎」，不確定就加上 if not digits: return []。
+
+  複雜度：
+  O(n · 4ⁿ) time / O(n) space（不算輸出）

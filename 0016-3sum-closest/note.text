@@ -1,0 +1,24 @@
+16. 3Sum Closest
+
+  題目概述：
+  從 nums 選三個數，回傳總和最接近 target 的那個總和（保證只有一個答案）。
+
+  解題邏輯：
+  3Sum 的骨架：先排序，固定 i，l = i+1、r = 尾巴，雙指標往中間夾。
+  每算出一個 total，先跟 res 比，誰離 target 近就留誰；
+  total == target 直接回傳，total < target 就 l += 1，total > target 就 r -= 1。
+  res 用 nums[0]+nums[1]+nums[2] 初始化（一個真的存在的總和）。
+
+  踩過的坑：
+  1. 是簡單版的 3Sum 嗎、要不要去重：是同一個骨架，但這題不用去重。
+     3Sum 要回傳「所有不重複的組合」，重複一定要處理；這題只回傳一個數字，
+     重複只會讓同樣的總和多算幾次，res 不會出錯，所以去重只是優化。
+  2. 加上去重怎麼寫：
+     i：if i > 0 and nums[i] == nums[i-1]: continue（跟上一個處理過的比）
+     l：l += 1 之後，while l < r and nums[l] == nums[l-1]: l += 1
+     r：r -= 1 之後，while l < r and nums[r] == nums[r+1]: r -= 1
+     跟 3Sum 的差別是：這題每一步只移一個指標，所以只要跳過移動的那一個。
+     面試先寫 i 的跳過就好，l、r 的跳過要注意邊界，被問到再加。
+
+  複雜度：
+  O(n²) time / O(1) space（不算排序）
