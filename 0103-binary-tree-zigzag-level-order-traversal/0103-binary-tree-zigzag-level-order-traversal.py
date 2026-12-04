@@ -8,15 +8,15 @@ class Solution:
     def zigzagLevelOrder(self, root: TreeNode | None) -> list[list[int]]:
         if not root: return []
         q = deque([root])
-        isEven = True
+        leftToRight = True
         res = []
         while q:
             ans = [c.val for c in q]
-            res.append(ans if isEven else list(reversed(ans)))
+            res.append(ans if leftToRight else ans[::-1])
             for _ in range(len(q)):
                 elem = q.popleft()
                 if elem.left: q.append(elem.left)
                 if elem.right: q.append(elem.right)
-            isEven = not isEven
+            leftToRight = not leftToRight
         return res
 
