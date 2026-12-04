@@ -1,0 +1,20 @@
+Binary Tree Zigzag Level Order Traversal
+
+  題目概述：
+  二元樹按層輸出，第一層從左到右，第二層從右到左，之後一直交替。
+
+  解題邏輯：
+  BFS 分層模板：每一輪先用 [c.val for c in q] 讀出整層的值，
+  照方向決定要不要反轉（ans 或 ans[::-1]）再加進 res，
+  接著用 for _ in range(len(q)) 把這一層 popleft，同時把小孩加進 q，最後翻轉方向。
+
+  踩過的坑：
+  1. 官方解法（None 分隔）怎麼運作：在每一層後面放一個 None，pop 到 None 就代表這一層結束；
+     這時下一層已經全部進了 queue，所以在尾巴補一個 None 標出下一層的結尾。
+     補 None 前要檢查 q 不為空，不然會無限迴圈。
+     zigzag 改用 deque.appendleft，奇數層從左邊放，就不用再反轉。
+  2. 需要會寫官方解法嗎：不用，看得懂就好。面試用 len(q) 的分層模板（102/107/199/515/637 通用）。
+     唯一值得帶走的是 appendleft，面試官問「可以不反轉嗎」時，用一句話回答就好。
+
+  複雜度：
+  O(n) time / O(w) space（w = 最寬那一層的節點數）
