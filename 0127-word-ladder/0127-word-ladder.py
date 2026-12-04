@@ -15,8 +15,7 @@ class Solution:
                 if word == endWord: return steps + 1
                 keys = []
                 for i in range(len(word)):
-                    keys.append(word[:i] + "*" + word[i + 1:])
-                for key in keys:
+                    key = word[:i] + "*" + word[i + 1:]
                     for neis in board[key]:
                         if neis in visited: continue
                         q.append(neis)
