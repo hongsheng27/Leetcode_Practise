@@ -11,8 +11,8 @@ class Solution:
         leftToRight = True
         res = []
         while q:
-            ans = [c.val for c in q]
-            res.append(ans if leftToRight else ans[::-1])
+            level = [c.val for c in q]
+            res.append(level if leftToRight else level[::-1])
             for _ in range(len(q)):
                 elem = q.popleft()
                 if elem.left: q.append(elem.left)
