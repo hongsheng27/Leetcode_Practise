@@ -5,16 +5,16 @@
 #         self.next = next
 class Solution:
     def reverseList(self, head: ListNode | None) -> ListNode | None:
-        def recursion(node):
-            # basecase
-            if not node: return None
-            # recurrence relation
-            newHead = node
+        if not head: return None
 
-            if node.next:
-                newHead = recursion(node.next)
-                node.next.next = node
-            node.next = None
+        newHead = head
+        
+        if head.next:
+            newHead = self.reverseList(head.next)
+            head.next.next = head
+        head.next = None
 
-            return newHead
-        return recursion(head)
+        return newHead
+
+
+        return head
