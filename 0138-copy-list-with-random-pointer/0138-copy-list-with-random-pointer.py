@@ -12,16 +12,13 @@ class Solution:
         oldToNew = {None: None}
         cur = head
         while cur:
-            newNode = Node(cur.val)
-            oldToNew[cur] = newNode
+            oldToNew[cur] = Node(cur.val)
             cur = cur.next
         cur = head
         while cur:
-            oldNxt = cur.next
-            oldRandom = cur.random
-            oldToNew[cur].next = oldToNew[oldNxt]
-            oldToNew[cur].random = oldToNew[oldRandom]
+            newNext = oldToNew[cur.next]
+            newRandom = oldToNew[cur.random]
+            oldToNew[cur].next = oldToNew[cur.next]
+            oldToNew[cur].random = newRandom
             cur = cur.next
         return oldToNew[head]
-        
-        
