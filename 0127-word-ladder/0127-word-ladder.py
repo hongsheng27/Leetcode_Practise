@@ -1,5 +1,6 @@
 class Solution:
     def ladderLength(self, beginWord: str, endWord: str, wordList: list[str]) -> int:
+        if endWord not in wordList: return 0
         board = defaultdict(list) # {"*ot": ["hot"]}
         for word in wordList:
             for i in range(len(word)):
