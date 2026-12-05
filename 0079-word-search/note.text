@@ -1,97 +1,23 @@
 79. Word Search
-    ===============
 
-題目概述：
-給一個 m x n board 和一個 word，
-判斷 word 是否能由相鄰格子組成。
+  題目概述：
+  在 m×n 的字母格子裡，看能不能沿著上下左右相鄰的格子拼出 word（同一格不能重複用）。
 
-相鄰只能上下左右。
-同一個 cell 不能在同一條 path 裡重複使用。
+  解題邏輯：
+  每一格都當一次起點跑 dfs(r, c, i)，i 是現在要比對 word 的第幾個字。
+  出界、字母不符、已經在 visited 裡 → False；i 是最後一個字 → True。
+  否則把 (r, c) 加進 visited，往四個方向找 i+1，走完再把 (r, c) 從 visited 移除（backtracking），
+  讓其他路徑還能用這一格。
 
-解題邏輯：
-使用 DFS + backtracking。
+  踩過的坑：
+  1. 以為是一般 DFS（像 200 Number of Islands），複雜度 O(m·n)，結果是 backtracking：
+     Islands 的 visited 只加不移除，每格最多走一次 → O(m·n)；
+     這題要找的是「一條路徑」，同一格從不同方向進來，後面能接的字母就不同，
+     所以走完要 remove，同一格會被不同路徑重複走到 → 指數級。
+     判斷方法：visited 有加又移除（remove / pop）→ backtracking，不是線性。
+  2. 複雜度不是 (mn)²：每個起點只會沿著 word 往下走 L 層，第一步 4 個方向，
+     之後最多 3 個方向（不能走回剛來的那格）→ O(m·n·3ᴸ)。
+     說 O(m·n·4ᴸ) 是比較寬鬆的上限，也可以接受。
 
-從每一個 cell 當起點開始找。
-backtrack(row, col, i) 代表：
-目前要檢查 board[row][col] 是否等於 word[i]。
-
-Base Case：
-if i == len(word):
-return True
-
-代表前面已經成功匹配完 word 的所有字母。
-
-Invalid Case：
-return False if:
-row / col 越界
-(row, col) 已經在 visited 裡
-board[row][col] != word[i]
-
-核心流程：
-
-1. 檢查目前格子是否合法，且是否 match word[i]
-
-2. visited.add((row, col))
-
-3. 往四個方向找 word[i + 1]
-
-4. 如果其中一個方向成功，return True
-
-5. 如果四個方向都失敗：
-   visited.remove((row, col))
-   return False
-
-更完整的 backtracking 寫法：
-如果希望成功時也 undo visited，可以寫成：
-
-```
-visited.add((row, col))
-
-found = False
-
-for dr, dc in directions:
-    if backtrack(row + dr, col + dc, i + 1):
-        found = True
-        break
-
-visited.remove((row, col))
-return found
-```
-
-這樣 choose / explore / undo 結構最清楚。
-
-為什麼不需要 path：
-i 已經代表目前匹配到 word 的第幾個字。
-所以不需要用 path 組字串。
-
-不推薦：
-"".join(path) == word
-
-因為每次 join 會多花時間，也容易放錯判斷時機。
-
-踩過的坑：
-
-1. 子遞迴 return True 時，parent 也要把 True 往上傳。
-
-2. visited.add 之後，失敗時要 visited.remove。
-
-3. path.pop / visited.remove 應該在四個方向都試完後做，
-   不要放在 for-loop 裡每個方向後面。
-
-4. 如果用 path 判斷成功，要注意 append 時機；
-   更簡單是直接用 i 判斷。
-
-5. base case `i == len(word)` 要放在讀 word[i] 之前，
-   避免 index out of range。
-
-複雜度：
-Time: O(m * n * 4^L)
-m = rows
-n = cols
-L = len(word)
-
-更精準可說 O(m * n * 3^L)，
-因為走過第一步後通常不能回頭走上一格。
-
-Space: O(L)
-recursion depth + visited path
+  複雜度：
+  O(m·n·3ᴸ) time / O(L) space（L = word 長度）
