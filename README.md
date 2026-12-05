@@ -1405,6 +1405,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0020-valid-parentheses](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0020-valid-parentheses) |
+| [0022-generate-parentheses](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0022-generate-parentheses) |
 | [2116-check-if-a-parentheses-string-can-be-valid](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2116-check-if-a-parentheses-string-can-be-valid) |
 ## Newton's Method
 |  |
