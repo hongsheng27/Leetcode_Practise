@@ -1,18 +1,20 @@
 class Solution:
-    def generateParenthesis(self, n: int) -> List[str]:
+    def generateParenthesis(self, n: int) -> list[str]:
+        # left >= right
+        # left == right == n // 2
         res = []
-        def backtrack(leftNum, rightNum, path):
-            if leftNum == rightNum == n:
+        def dfs(leftAmount, rightAmount, path):
+            if leftAmount == rightAmount and rightAmount == n:
                 res.append("".join(path))
-                return
-            if leftNum < n:
-                path.append('(')
-                backtrack(leftNum + 1, rightNum, path)
+                return 
+            if leftAmount <= n:
+                path.append("(")
+                dfs(leftAmount + 1, rightAmount, path)
                 path.pop()
-            if leftNum > rightNum:
-                path.append(')')
-                backtrack(leftNum, rightNum + 1, path)
+
+            if rightAmount < leftAmount:
+                path.append(")")
+                dfs(leftAmount, rightAmount + 1, path)
                 path.pop()
-        backtrack(0, 0, [])
+        dfs(0, 0, [])
         return res
-        
