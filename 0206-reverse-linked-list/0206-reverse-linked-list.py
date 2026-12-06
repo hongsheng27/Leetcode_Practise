@@ -5,13 +5,13 @@
 #         self.next = next
 class Solution:
     def reverseList(self, head: ListNode | None) -> ListNode | None:
-        if not head: return None
+        def recursion(node):
+            if not node: return None
+            if not node.next: return node
+            
+            newHead = recursion(node.next)
+            node.next.next = node
+            node.next = None
+            return newHead
 
-        newHead = head
-        
-        if head.next:
-            newHead = self.reverseList(head.next)
-            head.next.next = head
-        head.next = None
-
-        return newHead
+        return recursion(head)
