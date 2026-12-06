@@ -1,58 +1,64 @@
-class Node():
-    def __init__(self, key = None, val = None):
+class Node:
+    def __init__(self, key = None, value = None):
+        self.value = value
         self.key = key
-        self.val = val
-        self.prev = None
         self.next = None
+        self.prev = None
+
 class LRUCache:
-    # head - 1 - 3 - tail
+    # structure
+    # head = Node(key, value) = tail
+    # map = {
+    #     "key": Node
+    # }
     def __init__(self, capacity: int):
+        self.capacity = capacity
         self.head = Node()
         self.tail = Node()
-        self.capacity = capacity
-        self.length = 0
-        self.map = {} # key: Node
-
         self.head.next = self.tail
         self.tail.prev = self.head
-    def delete(self, node):
-        previous = node.prev
-        nxt = node.next
-        previous.next = nxt
-        nxt.prev = previous
+        self.map = {}
+
+    def remove(self, node):
+        before = node.prev
+        after = node.next
+
+        before.next = after
+        after.prev = before
 
     def addToTail(self, node):
-        previous = self.tail.prev
+        before = self.tail.prev
+
         node.next = self.tail
-        node.prev = previous
-        previous.next = node
+        node.prev = before
         self.tail.prev = node
+        before.next = node
 
     def get(self, key: int) -> int:
         if key in self.map:
             node = self.map[key]
-            self.delete(node)
+            self.remove(node)
             self.addToTail(node)
-            return node.val
-        return -1
-        
+            return node.value
+        else:
+            return -1
+
     def put(self, key: int, value: int) -> None:
         if key in self.map:
             node = self.map[key]
-            node.val = value
-            self.delete(node)
+            node.value = value
+            self.remove(node)
             self.addToTail(node)
         else:
-            if len(self.map) == self.capacity:
-                first = self.head.next
-                self.delete(first)
-                del self.map[first.key]
-
-            node = Node(key, value)
-            self.addToTail(node)
-            self.map[key] = node
-            
-            
+            newNode = Node(key, value)
+            self.addToTail(newNode)
+            self.map[key] = newNode
+       
+            # if over capacity, remove front
+            if len(self.map) > self.capacity:
+                lur = self.head.next
+                self.remove(lur)
+                del self.map[lur.key]
 
 
 # Your LRUCache object will be instantiated and called as such:
