@@ -33,14 +33,15 @@ class LRUCache:
             node = self.map[key]
             self.delete(node)
             self.addToTail(node)
-            return self.map[key].val
+            return node.val
         return -1
         
     def put(self, key: int, value: int) -> None:
         if key in self.map:
-            self.map[key].val = value
-            self.delete(self.map[key])
-            self.addToTail(self.map[key])
+            node = self.map[key]
+            node.val = value
+            self.delete(node)
+            self.addToTail(node)
         else:
             if len(self.map) == self.capacity:
                 first = self.head.next
