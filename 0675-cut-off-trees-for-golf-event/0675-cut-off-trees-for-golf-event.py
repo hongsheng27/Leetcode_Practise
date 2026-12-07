@@ -1,45 +1,41 @@
 class Solution:
     def cutOffTree(self, forest: list[list[int]]) -> int:
-        # collects the tree order list O(M * N)
-        # sort trees O(K log K), k means k trees
-        # implement K time bfs O(K * (M * N))
-        # each bfs: return steps, if can not reach, return -1
-        # tc: k * M * N + K log K
-        # sc: M * N
-        if forest[0][0] == 0: return -1
+        # make order map, [(height, r, c)]
         ROWS, COLS = len(forest), len(forest[0])
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
-        trees = [] # height, r, c
+        orders = []
         for r in range(ROWS):
             for c in range(COLS):
-                if forest[r][c] > 1:
-                    trees.append((forest[r][c], r, c))
-        trees.sort()
-
-        def bfs(start, target):
-            q = deque([start])
-            visited = set([start])
+                if forest[r][c] < 2: continue
+                orders.append((forest[r][c], r, c))
+        orders.sort()
+        # bfs from start to target, and calculate steps
+        def bfs(startR, startC, targetR, targetC):
+            q = deque([(startR, startC)])
+            visited = set([(startR, startC)])
             steps = 0
             while q:
                 for _ in range(len(q)):
                     r, c = q.popleft()
-                    if (r, c) == target:
-                        return steps
+                    if (r, c) == (targetR, targetC): return steps
                     for dr, dc in directions:
                         nr, nc = r + dr, c + dc
-                        if (nr < 0 or nc < 0 or nr >= ROWS or nc >= COLS or
-                            (nr, nc) in visited or forest[nr][nc] == 0): continue
-                        visited.add((nr,nc))
+                        if nr < 0 or nc < 0 or nr >= ROWS or nc >= COLS or forest[nr][nc] <= 0 or (nr, nc) in visited:
+                            continue
                         q.append((nr, nc))
+                        visited.add((nr, nc))
                 steps += 1
             return -1
-
         res = 0
-        start = (0, 0)
-        for height, r, c in trees:
-            steps = bfs(start, (r, c))
-            if steps == -1:
-                return -1
+        res += bfs(0, 0, orders[0][1], orders[0][2])
+        if res == -1: return -1
+
+        for i in range(len(orders) - 1):
+            _, r, c = orders[i] 
+            _, targetR, targetC = orders[i + 1]
+            steps = bfs(r, c, targetR, targetC)
+            if steps == -1: return -1
             res += steps
-            start = (r, c)
         return res
+
+                    
