@@ -7,7 +7,6 @@ class Solution:
             j = 0
             while j < len(needle):
                 if haystack[i + j] != needle[j]: 
-                    isPass = False
                     break
                 j += 1
             if j == m: return i 
