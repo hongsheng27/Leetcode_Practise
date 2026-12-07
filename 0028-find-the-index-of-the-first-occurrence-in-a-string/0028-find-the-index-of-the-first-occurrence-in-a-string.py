@@ -5,9 +5,7 @@ class Solution:
         m = len(needle)
         for i in range(len(haystack) - m + 1):
             j = 0
-            while j < len(needle):
-                if haystack[i + j] != needle[j]: 
-                    break
+            while j < len(needle) and haystack[i + j] == needle[j]:
                 j += 1
             if j == m: return i 
         return -1
