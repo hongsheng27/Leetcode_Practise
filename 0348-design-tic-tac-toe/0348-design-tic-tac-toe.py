@@ -14,15 +14,13 @@ class TicTacToe:
         if col == row: self.diag += score
         if col + row == self.size - 1: self.reverseDiag += score
 
-        if abs(self.hori[row]) == self.size:
+        if (abs(self.hori[row]) == self.size or
+            abs(self.vert[col]) == self.size or
+            abs(self.diag) == self.size or
+            abs(self.reverseDiag) == self.size):
             return player
-        elif abs(self.vert[col]) == self.size:
-            return player
-        elif abs(self.diag) == self.size:
-            return player
-        elif abs(self.reverseDiag) == self.size:
-            return player
-        return 0
+        else:
+            return 0
 
 
 # Your TicTacToe object will be instantiated and called as such:
