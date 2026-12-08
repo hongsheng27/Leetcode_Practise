@@ -7,10 +7,9 @@ class Solution:
     def reverseList(self, head: ListNode | None) -> ListNode | None:
         if not head: return None
         if not head.next: return head
-        
+
         newHead = self.reverseList(head.next)
         head.next.next = head
         head.next = None
-        return newHead
 
-    
+        return newHead
