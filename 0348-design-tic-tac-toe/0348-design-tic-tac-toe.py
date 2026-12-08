@@ -1,20 +1,27 @@
 class TicTacToe:
+
     def __init__(self, n: int):
-        self.n = n
-        self.h = [0] * n
-        self.v = [0] * n
-        self.d = 0
-        self.ad = 0
+        self.size = n
+        self.hori = [0] * n # 0, 0, 0
+        self.virt = [0] * n # 0, 0, 0
+        self.dia = 0
+        self.reverseDia = 0
+
     def move(self, row: int, col: int, player: int) -> int:
         score = 1 if player == 1 else -1
-        self.h[row] += score 
-        self.v[col] += score
-        if row - col == 0:
-            self.d += score
-        if row + col == self.n - 1:
-            self.ad += score
-        if abs(self.h[row]) == self.n or abs(self.v[col]) == self.n or abs(self.d) == self.n or abs(self.ad) == self.n:
-            return player
+        self.hori[col] += score
+        self.virt[row] += score
+        if col == row: self.dia += score
+        if col + row == self.size - 1: self.reverseDia += score
+
+        if abs(self.hori[col]) == self.size:
+            return 1 if self.hori[col] > 0 else 2
+        elif abs(self.virt[row]) == self.size:
+            return 1 if self.virt[row] > 0 else 2
+        elif abs(self.dia) == self.size:
+            return 1 if self.dia > 0 else 2
+        elif abs(self.reverseDia) == self.size:
+            return 1 if self.reverseDia > 0 else 2
         return 0
 
 
