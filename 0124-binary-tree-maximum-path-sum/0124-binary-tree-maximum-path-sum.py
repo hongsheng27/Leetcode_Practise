@@ -5,19 +5,20 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def maxPathSum(self, root: Optional[TreeNode]) -> int:
+    def maxPathSum(self, root: TreeNode | None) -> int:
+        # skip child neg
+        # if all positive, return 
+        # if total < child: res = max(res, child)
         def dfs(node):
-            if not node: return (float('-inf'), 0) # (largestSum, largestPath)
+            if not node: return 0, float('-inf') # edge, total 
+            leftEdge, leftTotal = dfs(node.left)
+            rightEdge, rightTotal = dfs(node.right)
 
-            leftMaxSum, leftGain = dfs(node.left)
-            rightMaxSum, rightGain = dfs(node.right)
-
-            leftGain = max(leftGain, 0)
-            rightGain = max(rightGain, 0)
+            total = node.val + leftEdge + rightEdge
             
-            largestSum = node.val + leftGain + rightGain
-            largestSum = max(largestSum, rightMaxSum, leftMaxSum)
-            largestPath = node.val + max(leftGain, rightGain)
+            return max(0, node.val + max(leftEdge, rightEdge)), max(total, leftTotal,rightTotal)
+            
 
-            return (largestSum, largestPath)
-        return dfs(root)[0]
+            return total
+        return dfs(root)[1]
+        
