@@ -1,10 +1,9 @@
 class Solution:
     def mostCommonWord(self, paragraph: str, banned: list[str]) -> str:
-        cleanChars = [ch.lower() if ch.isalnum() else " " for ch in paragraph]
+        cleanChars = [c.lower() if c.isalnum() else " " for c in paragraph]
         words = "".join(cleanChars).split()
         bannedSet = set(banned)
-        count = defaultdict(int)
-        for word in words:
-            if word in bannedSet: continue
-            count[word] += 1
-        return max(count.items(), key=lambda item: item[1])[0]
+        candidates = list(filter(lambda item: item[0] not in bannedSet, Counter(words).items()))
+        return max(candidates, key=lambda item: item[1])[0]
+
+     
