@@ -19,7 +19,7 @@ class LRUCache:
         before.next = after
         after.prev = before
 
-    def moveToTail(self, node):
+    def addToTail(self, node):
         before = self.tail.prev
         node.next = self.tail
         node.prev = before
@@ -30,7 +30,7 @@ class LRUCache:
         if key in self.map:
             node = self.map[key]
             self.delete(node)
-            self.moveToTail(node)
+            self.addToTail(node)
             return node.value
         else:
             return -1
@@ -40,7 +40,7 @@ class LRUCache:
             node = self.map[key]
             node.value = value
             self.delete(node)
-            self.moveToTail(node)
+            self.addToTail(node)
         else:
             if len(self.map) >= self.capacity:
                 lru = self.head.next
@@ -48,7 +48,7 @@ class LRUCache:
                 del self.map[lru.key]
 
             node = ListNode(key, value)
-            self.moveToTail(node)
+            self.addToTail(node)
             self.map[key] = node
         
 
