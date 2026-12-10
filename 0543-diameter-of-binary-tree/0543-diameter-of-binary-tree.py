@@ -7,10 +7,11 @@
 class Solution:
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
         def dfs(node):
-            if not node: return -1, 0 # depth, diameter
-            leftEdge, leftDiamter = dfs(node.left)
-            rightEdge, rightDiamter = dfs(node.right)
+            if not node: return (-1, 0) # depth, diameter
 
-            return 1 + max(leftEdge, rightEdge), max(1 + leftEdge + 1 + rightEdge, leftDiamter, rightDiamter)
+            leftDepth, leftDiameter = dfs(node.left)
+            rightDepth, rightDiameter = dfs(node.right)
+           
+            return 1 + max(leftDepth, rightDepth), max(leftDiameter, rightDiameter, 1 + leftDepth + 1 + rightDepth)
             
         return dfs(root)[1]
