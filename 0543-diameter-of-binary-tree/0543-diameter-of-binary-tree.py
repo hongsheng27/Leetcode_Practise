@@ -7,7 +7,7 @@
 class Solution:
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
         def dfs(node):
-            if not node: return -1, -1 # depth, diameter
+            if not node: return -1, 0 # depth, diameter
             leftEdge, leftDiamter = dfs(node.left)
             rightEdge, rightDiamter = dfs(node.right)
 
