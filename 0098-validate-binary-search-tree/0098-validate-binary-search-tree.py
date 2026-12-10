@@ -6,11 +6,11 @@
 #         self.right = right
 class Solution:
     def isValidBST(self, root: TreeNode | None) -> bool:
-        def dfs(node, upper, bottom):
+        def dfs(node, upper, lower):
             if not node: return True
-            if not (bottom < node.val < upper): return False
+            if not (lower < node.val < upper): return False
 
-            return (dfs(node.left, node.val, bottom) and 
+            return (dfs(node.left, node.val, lower) and
                     dfs(node.right, upper, node.val))
-            
+
         return dfs(root, float('inf'), float('-inf'))
