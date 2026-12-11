@@ -21,6 +21,6 @@ class Solution:
                         have -= 1
                 l += 1
             r += 1
-        if minPointer[1] == float('inf'): return ""
-        return s[minPointer[0]: minPointer[1] + 1]
+        
+        return s[minPointer[0]: minPointer[1] + 1] if minPointer[1] != float('inf') else ""
         
