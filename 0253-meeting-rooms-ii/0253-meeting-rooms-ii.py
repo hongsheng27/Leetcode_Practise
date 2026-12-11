@@ -1,12 +1,9 @@
 class Solution:
     def minMeetingRooms(self, intervals: list[list[int]]) -> int:
-        schedules = []
+        minHeap = []
+        intervals.sort()
         for start, end in intervals:
-            schedules.append((start, 1))
-            schedules.append((end, -1))
-        schedules.sort()
-        res = total = 0
-        for time, amount in schedules:
-            total += amount
-            res = max(res, total)
-        return res
+            if minHeap and start >= minHeap[0]:
+                heapq.heappop(minHeap)
+            heapq.heappush(minHeap, end)
+        return len(minHeap)
