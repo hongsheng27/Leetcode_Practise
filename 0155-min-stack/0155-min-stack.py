@@ -9,16 +9,14 @@ class MinStack:
         self.minStack.append(minimal)
 
     def pop(self) -> None:
-        if not self.stack: return 
         self.stack.pop()
         self.minStack.pop()
 
     def top(self) -> int:
-        return self.stack[-1] if self.stack else None
+        return self.stack[-1]
 
     def getMin(self) -> int:
-        return self.minStack[-1] if self.minStack else None
-
+        return self.minStack[-1]
 
 # Your MinStack object will be instantiated and called as such:
 # obj = MinStack()
