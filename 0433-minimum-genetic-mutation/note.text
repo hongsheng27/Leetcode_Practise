@@ -1,0 +1,24 @@
+433. Minimum Genetic Mutation
+
+  題目概述：
+  基因是長度 8、只有 A C G T 的字串，每次只能改一個字母，而且每一步的結果都要在 bank 裡；回傳從 startGene 變到 endGene 最少要突變幾次，做不到就回傳 -1（127 的變形）。
+
+  解題邏輯：
+  跟 127 一樣：用 "*" 建 adj（每一位換成 * 當 key），BFS 用 q + for _ in range(len(q)) 一層一層走，加入 q 時就標記 visited。
+  差別是要回傳「突變次數」= 邊數，所以 res 從 0 開始，pop 到 endGene 就直接回傳 res（127 算的是單字數，要 +1）。
+  endGene 不在 bank 裡就永遠走不到 → -1；startGene 不需要在 bank 裡，它只負責出發。
+
+  踩過的坑：
+  1. 另一種找鄰居的寫法（逐位換字母）：字母只有 4 種，可以不建 adj，把 bank 轉成 bankSet，
+     每一位試 A C G T（8 × 4 = 32 個候選），在 bankSet 裡又還沒 visited 的就是鄰居。
+     換回原本的字母會得到自己，會被 visited 擋掉，不用另外寫 ch != gene[i]。
+     bank 一定要先轉成 set（用 list 查是 O(N·L)）。
+     字母種類少時這種最直接，而且 space 只要 O(N·L)；面試用熟悉的 pattern 寫法就好。
+  2. N·L² 怎麼算：第一個 L = 每個基因有 L 個位置要換；第二個 L = 每產生一個新字串都要複製 L 個字元
+     （拿字串查 adj 或 set 要算 hash，也是 O(L)）。
+     pattern 版：建 adj N·L² + BFS N·L²；逐位換版：N × 4L × L，4 是常數。
+     L 固定是 8，所以實際上是 O(N)。
+     space 不一樣：pattern 版的 adj 是 O(N·L²)，逐位換版只要 O(N·L)。
+
+  複雜度：
+  O(N·L²) time / O(N·L²) space（N = bank 大小，L = 8；逐位換版的 space 是 O(N·L)）
