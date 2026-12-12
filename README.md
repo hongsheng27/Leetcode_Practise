@@ -242,6 +242,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0383-ransom-note](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0383-ransom-note) |
 | [0387-first-unique-character-in-a-string](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0387-first-unique-character-in-a-string) |
 | [0424-longest-repeating-character-replacement](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0424-longest-repeating-character-replacement) |
+| [0433-minimum-genetic-mutation](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0433-minimum-genetic-mutation) |
 | [0438-find-all-anagrams-in-a-string](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0438-find-all-anagrams-in-a-string) |
 | [0451-sort-characters-by-frequency](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0451-sort-characters-by-frequency) |
 | [0496-next-greater-element-i](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0496-next-greater-element-i) |
@@ -328,6 +329,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0402-remove-k-digits](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0402-remove-k-digits) |
 | [0412-fizz-buzz](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0412-fizz-buzz) |
 | [0424-longest-repeating-character-replacement](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0424-longest-repeating-character-replacement) |
+| [0433-minimum-genetic-mutation](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0433-minimum-genetic-mutation) |
 | [0438-find-all-anagrams-in-a-string](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0438-find-all-anagrams-in-a-string) |
 | [0443-string-compression](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0443-string-compression) |
 | [0451-sort-characters-by-frequency](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0451-sort-characters-by-frequency) |
@@ -1086,6 +1088,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0323-number-of-connected-components-in-an-undirected-graph](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0323-number-of-connected-components-in-an-undirected-graph) |
 | [0399-evaluate-division](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0399-evaluate-division) |
 | [0417-pacific-atlantic-water-flow](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0417-pacific-atlantic-water-flow) |
+| [0433-minimum-genetic-mutation](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0433-minimum-genetic-mutation) |
 | [0463-island-perimeter](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0463-island-perimeter) |
 | [0542-01-matrix](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0542-01-matrix) |
 | [0547-number-of-provinces](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0547-number-of-provinces) |
@@ -1376,6 +1379,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0126-word-ladder-ii](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0126-word-ladder-ii) |
 | [0127-word-ladder](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0127-word-ladder) |
+| [0433-minimum-genetic-mutation](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0433-minimum-genetic-mutation) |
 | [0752-open-the-lock](https://github.com/hongsheng27/Leetcode_Practise/tree/master/0752-open-the-lock) |
 ## Boyer–Moore Majority Vote Algorithm
 |  |
