@@ -7,19 +7,15 @@
 class Solution:
     def sumRootToLeaf(self, root: TreeNode | None) -> int:
         def dfs(node, path):
-            if not node: return []
+            if not node: return 0
             path.append(str(node.val))
             if not node.left and not node.right: 
-                ans = [path.copy()]
+                ans = int("".join(path), 2)
                 path.pop()
                 return ans
             left = dfs(node.left, path)
             right = dfs(node.right, path)
             path.pop()
             return left + right
-        paths = dfs(root, [])
-        total = 0
-        print(paths)
-        for path in paths:
-            total += int("".join(path), 2)
-        return total
+        
+        return dfs(root, [])
