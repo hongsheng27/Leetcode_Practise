@@ -13,14 +13,12 @@ class Solution:
         if not root: return None
         q = deque([root])
         while q:
-            q[0].next = None
-            for i in range(1, len(q)):
-                q[i].next = q[i - 1]  
-                
+            for i in range(len(q)):
+                q[i].next = q[i + 1] if i + 1 < len(q) else None
             for _ in range(len(q)):
                 node = q.popleft()
-                if node.right:
-                    q.append(node.right)
                 if node.left:
                     q.append(node.left)
+                if node.right:
+                    q.append(node.right)
         return root
