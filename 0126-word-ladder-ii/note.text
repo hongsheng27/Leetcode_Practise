@@ -1,0 +1,37 @@
+Word Ladder II
+
+  題目概述：
+  跟 127 一樣，每次只能改一個字母，而且中間的字都要在 wordList 裡；但這題要回傳「所有」最短的轉換路徑，不是只回傳長度。
+
+  解題邏輯：
+  分兩步：BFS 記錄 parents，再從 endWord 回溯。
+  1. 跟 127 一樣用 "*" 建 adj（"hot" → "*ot", "h*t", "ho*"），同一個 key 底下的字互為鄰居。
+  2. BFS 用 q + for _ in range(len(q)) 一層一層走：nei 在 visited（同層或上面的層）就 continue；
+     否則記錄 parents[nei].append(word)。同一層用 levelVisited 確保 nei 只 append 進 q 一次。
+  3. 整層做完才 visited |= levelVisited（不能像 127 一加入 queue 就標記，不然同一層的第二個爸爸會被擋掉）；
+     碰到 endWord 就把這一層做完再停。
+  4. 從 endWord 沿著 parents 往回 dfs（path.append → dfs → path.pop），走到 beginWord 時把 path[::-1] 加進 res。
+     從 endWord 往回走不會走進死路；從 beginWord 往前走會。
+
+  踩過的坑：
+  1. 一開始用 DFS 列舉所有路徑再挑最短：visited 加了又移除 → backtracking → 指數級
+     （27 個字就超過 10 秒，1024 個字直接 RecursionError）。
+     「visited 代表已經是最短」是 BFS 才有的性質，DFS 先碰到的不一定是最短。
+  2. 擔心 if nei in visited: continue 會擋掉交叉的路線（先 log 再 fog vs 先 fog 再 log）：
+     BFS 是一層一層走，不是一條路線一條路線走；每個字的層數是固定的（最少要幾步）。
+     最短路徑的第 k 個字一定在第 k 層，所以交叉的兩條路線不可能都是最短；
+     continue 擋的是「同層或往上」的邊（fog → log 是從第 2 層退回第 1 層，那條路要 6 個字，最短只要 4 個字）。
+  3. 改用 q 寫時要防重複：nextLevel 是 set 會自動去重，q 不會。
+     同一層用 levelVisited 擋住，q.append 只做一次，但 parents[nei].append 每個爸爸都要做；
+     不然同一個字會被處理兩次 → 路徑重複。
+  4. visited |= levelVisited 是什麼：set 的聯集，存回自己，等同 visited.update(levelVisited)，O(len(levelVisited))；
+     visited = visited | levelVisited 會建一個新的 set、複製全部元素，比較慢。
+  5. 為什麼這麼難、高頻嗎：127 的 BFS + 要「所有」最短路徑 + parents + backtracking + 效能陷阱，全部疊在一起。
+     127 高頻，要熟；126 低頻，面試多半是口頭追問，能用三句話講出思路就好。
+     常見的 TLE 寫法：DFS 列舉所有路徑、queue 裡存整條 path、從 beginWord 往前 DFS。
+  6. backtrack 為什麼不用 visited：BFS 的 continue 讓 parents 只指向上一層（DAG，像只能往下走的單行道），
+     往回走時層數每一步都減 1，不可能繞回去。
+     加全域 visited 反而會錯，因為不同路徑會共用同一個字（例如 fog），第二條路會被擋掉。
+
+  複雜度：
+  O(N·L² + P·K) time / O(N·L²) space（N = 單字數，L = 單字長度，P = 最短路徑數，K = 路徑長度；不算輸出）
