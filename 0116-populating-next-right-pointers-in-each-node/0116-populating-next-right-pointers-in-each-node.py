@@ -13,8 +13,9 @@ class Solution:
         if not root: return None
         q = deque([root])
         while q:
+            level = list(q)
             for i in range(len(q)):
-                q[i].next = q[i + 1] if i + 1 < len(q) else None
+                level[i].next = level[i + 1] if i + 1 < len(level) else None
             for _ in range(len(q)):
                 node = q.popleft()
                 if node.left:
