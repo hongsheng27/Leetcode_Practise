@@ -11,6 +11,4 @@ class Solution:
                 res.append(r - l + 1)
                 l = r + 1
             r += 1
-        if len(s) - l > 0:
-            res.append(len(s) - l)
         return res
