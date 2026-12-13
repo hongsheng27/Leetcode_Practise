@@ -1,9 +1,11 @@
 class Solution:
-    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:
-        distances = [(x ** 2 + y ** 2, [x, y]) for [x, y] in points]
-        heapq.heapify(distances)
+    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
+        minHeap = []
+        for x, y in points:
+            heapq.heappush(minHeap, (x * x + y * y, x, y))
+    
         res = []
         for _ in range(k):
-            res.append(heapq.heappop(distances)[1])
+            _, x, y = heapq.heappop(minHeap)
+            res.append((x, y))
         return res
-        
