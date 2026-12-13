@@ -1,16 +1,16 @@
 class Solution:
     def partitionLabels(self, s: str) -> list[int]:
         lastIndex = {}
-        for i, c in enumerate(s):
-            lastIndex[c] = i
-        start = end = 0
+        for i, ch in enumerate(s):
+            lastIndex[ch] = i
+        l = r = farnest =0
         res = []
-        for r in range(len(s)):
-            end = max(end, lastIndex[s[r]])
-
-            if r == end:
-                res.append(end - start + 1)
-                start = end + 1
+        while r < len(s):
+            farnest = max(farnest, lastIndex[s[r]])
+            if r == farnest:
+                res.append(r - l + 1)
+                l = r + 1
+            r += 1
+        if len(s) - l > 0:
+            res.append(len(s) - l)
         return res
-                
-
