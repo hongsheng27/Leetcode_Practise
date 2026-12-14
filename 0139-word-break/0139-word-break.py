@@ -3,7 +3,7 @@ class Solution:
         dp = [False] * (len(s) + 1)
         dp[0] = True
         wordSet = set(wordDict)
-        newS = "X" + s
+        newS = "*" + s
         for i in range(1, len(newS)):
             for j in range(i):
                 if dp[j] and newS[j + 1: i + 1] in wordSet:
