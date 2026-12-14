@@ -1,11 +1,13 @@
 class Solution:
     def numEquivDominoPairs(self, dominoes: list[list[int]]) -> int:
-        freq = defaultdict(int)
+        # C x get 2
+        count = defaultdict(int)
         for first, second in dominoes:
-            key = (min(first, second), max(first, second))
-            freq[key] += 1
+            if first > second:
+                first, second = second, first
+            key = tuple((first, second))
+            count[key] += 1
         res = 0
-        for i in freq.values():
-            if i > 1:
-                res += (i * (i - 1) // 2)
+        for freq in count.values():
+            res += freq * (freq - 1) // 2
         return res
