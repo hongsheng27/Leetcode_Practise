@@ -1,19 +1,17 @@
 class Solution:
     def trap(self, height: list[int]) -> int:
-        prefix = [0] * len(height)
-        suffix = [0] * len(height)
-
-        rightMost = 0
-        for i in range(len(height) - 1, -1, -1):
-            suffix[i] = rightMost
-            rightMost = max(rightMost, height[i])
-        leftMost = 0
-        for i in range(len(height) - 1):
-            prefix[i] = leftMost
-            leftMost = max(leftMost, height[i])
+        l = 0
+        r = len(height) - 1
+        maxL = height[l]
+        maxR = height[r]
         res = 0
-        for i in range(len(height) - 1):
-            print(res)
-            res += max(min(prefix[i], suffix[i]) - height[i], 0)
+        while l < r:
+            if height[l] <= height[r]:
+                maxL = max(maxL, height[l])
+                res += max(maxL - height[l + 1], 0)
+                l += 1
+            else:
+                maxR = max(maxR, height[r])
+                res += max(maxR - height[r - 1], 0)
+                r -= 1
         return res
-
