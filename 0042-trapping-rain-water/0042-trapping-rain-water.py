@@ -8,10 +8,10 @@ class Solution:
         while l < r:
             if height[l] <= height[r]:
                 maxL = max(maxL, height[l])
-                res += max(maxL - height[l + 1], 0)
                 l += 1
+                res += max(maxL - height[l], 0)
             else:
                 maxR = max(maxR, height[r])
-                res += max(maxR - height[r - 1], 0)
                 r -= 1
+                res += max(maxR - height[r], 0)
         return res
