@@ -1,8 +1,8 @@
 class Solution:
     def findLadders(self, beginWord: str, endWord: str, wordList: list[str]) -> list[list[str]]:
         q = deque([beginWord])
+        visited = set([beginWord])
         wordSet = set(wordList)
-        visited = set()
         parents = {}
         while q:
             levelVisited = set()
@@ -19,8 +19,6 @@ class Solution:
                                 parents[nei] = []
                             parents[nei].append(word)
             visited |= levelVisited
-        print(parents)
-        
         res = []
         def dfs(word, path):
             if word == beginWord:
