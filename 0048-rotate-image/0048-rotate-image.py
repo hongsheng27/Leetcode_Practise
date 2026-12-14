@@ -4,20 +4,20 @@ class Solution:
         Do not return anything, modify matrix in-place instead.
         """
         n = len(matrix)
-        LEFT = TOP = 0
-        RIGHT = BOTTOM = n - 1
+        left = top = 0
+        right = bottom = n - 1
         
-        while LEFT < RIGHT and TOP < BOTTOM:
-            for i in range(BOTTOM - TOP):
-                tmp = matrix[TOP + i][LEFT]
-                matrix[TOP + i][LEFT] = matrix[BOTTOM][LEFT + i]
-                matrix[BOTTOM][LEFT + i] = matrix[BOTTOM - i][RIGHT]
-                matrix[BOTTOM - i][RIGHT] = matrix[TOP][RIGHT - i]
-                matrix[TOP][RIGHT - i] = tmp
+        while left < right and top < bottom:
+            for i in range(bottom - top):
+                tmp = matrix[top + i][left]
+                matrix[top + i][left] = matrix[bottom][left + i]
+                matrix[bottom][left + i] = matrix[bottom - i][right]
+                matrix[bottom - i][right] = matrix[top][right - i]
+                matrix[top][right - i] = tmp
 
-            TOP += 1
-            LEFT += 1
-            RIGHT -= 1
-            BOTTOM -= 1
+            top += 1
+            left += 1
+            right -= 1
+            bottom -= 1
         
 
