@@ -1,21 +1,25 @@
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
-        adj = defaultdict(list)
+        indegree = [0] * numCourses
+        adj = [[] for _ in range(numCourses)]
         for crs, pre in prerequisites:
-            adj[crs].append(pre)
+            indegree[crs] += 1
+            adj[pre].append(crs)
 
+        q = deque()
         visited = set()
-        def dfs(course):
-            if course in visited: return False
-            visited.add(course)
-            for nei in adj[course]:
-                if not dfs(nei): return False
-            visited.remove(course)
-            adj[course] = []
-            return True
+        for i in range(len(indegree)):
+            if indegree[i] == 0:
+                q.append(i)
+                visited.add(i)
+        while q:
+            crs = q.popleft()
+            for nei in adj[crs]:
+                if nei not in visited:
+                    indegree[nei] -= 1
+                    if indegree[nei] == 0:
+                        q.append(nei)
+                        visited.add(nei)
+        return len(visited) == numCourses
         
-        for i in range(numCourses):
-            if adj[i]:
-                if not dfs(i):
-                    return False
-        return True
+        
