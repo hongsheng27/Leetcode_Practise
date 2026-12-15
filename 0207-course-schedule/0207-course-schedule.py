@@ -7,19 +7,18 @@ class Solution:
             adj[pre].append(crs)
 
         q = deque()
-        visited = set()
+        taken = 0
         for i in range(len(indegree)):
             if indegree[i] == 0:
                 q.append(i)
-                visited.add(i)
+                taken += 1
         while q:
             crs = q.popleft()
             for nei in adj[crs]:
-                if nei not in visited:
-                    indegree[nei] -= 1
-                    if indegree[nei] == 0:
-                        q.append(nei)
-                        visited.add(nei)
-        return len(visited) == numCourses
+                indegree[nei] -= 1
+                if indegree[nei] == 0:
+                    q.append(nei)
+                    taken += 1
+        return taken == numCourses
         
         
