@@ -5,8 +5,8 @@ class Solution:
         while l <= r:
             m = (l + r) // 2
             if nums[m] == target: return m
-            # left is in oreder
-            if nums[l] <= nums[m]:
+            # left is in order
+            if nums[l] <= nums[m]: 
                 if nums[l] <= target < nums[m]:
                     r = m - 1
                 else:
