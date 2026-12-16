@@ -6,13 +6,17 @@
 #         self.right = right
 class Solution:
     def sumRootToLeaf(self, root: TreeNode | None) -> int:
-        def dfs(node, value):
+        def dfs(node, path):
             if not node: return 0
-            value = value * 2 + node.val
-            if not node.left and not node.right: return value
-
-            return (dfs(node.left, value) +
-                    dfs(node.right, value))
+            path.append(str(node.val))
+            if not node.left and not node.right: 
+                ans = int("".join(path), 2)
+                path.pop()
+                return ans
+            left = dfs(node.left, path)
+            right = dfs(node.right, path)
+            path.pop()
+            return left + right
              
-        return dfs(root, 0)
+        return dfs(root, [])
         
