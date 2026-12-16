@@ -1,27 +1,20 @@
 class Solution:
     def prisonAfterNDays(self, cells: list[int], n: int) -> list[int]:
-        def nextDay(days):
-            newDays = [0] * len(cells) 
-            for i in range(1, len(days) - 1):
-                if (days[i - 1] == 1 and days[i + 1] == 1 or 
-                    days[i - 1] == 0 and days[i + 1] == 0):
-                    newDays[i] = 1
-            return newDays
-        seen = {}
-        days = 0
-        while days < n:
-            state = tuple(cells)
-            if state in seen:
-                cycle = days - seen[state]
-                remainer = (n - days) % cycle    
-                for _ in range(remainer):
-                    cells = nextDay(cells)
-                return cells
-            seen[state] = days
-            cells = nextDay(cells)
-            days += 1
+        cellsMap = {tuple(cells): 0}
+        states = [cells]
+        time = 1
+        start = 0
+        while time <= n:
+            newCells = [0] * len(cells)
+            for i in range(1, len(cells) - 1):
+                newCells[i] = 1 if cells[i - 1] == cells[i + 1] else 0
+            if tuple(newCells) in cellsMap: 
+                start = cellsMap[tuple(newCells)]
+                cyleLen = time - start
+                return states[start + (n - start) % cyleLen]
+            cellsMap[tuple(newCells)] = time
+            states.append(newCells)
+            cells = newCells
+            time += 1
         return cells
-    
-    
-            
         
