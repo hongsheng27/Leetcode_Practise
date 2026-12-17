@@ -7,16 +7,18 @@
 class Solution:
     def zigzagLevelOrder(self, root: TreeNode | None) -> list[list[int]]:
         if not root: return []
-        q = deque([root])
-        leftToRight = True
         res = []
+        q = deque([root])
+        isOdd = False
         while q:
-            level = [c.val for c in q]
-            res.append(level if leftToRight else level[::-1])
+            level = [node.val for node in q]
+            ans = level if not isOdd else level[::-1]
+            res.append(ans)
+            isOdd = not isOdd
             for _ in range(len(q)):
-                elem = q.popleft()
-                if elem.left: q.append(elem.left)
-                if elem.right: q.append(elem.right)
-            leftToRight = not leftToRight
+                node = q.popleft()
+                if node.left:
+                    q.append(node.left)
+                if node.right:
+                    q.append(node.right)
         return res
-
