@@ -9,12 +9,12 @@ class Solution:
         if not root: return []
         res = []
         q = deque([root])
-        isOdd = False
+        leftToRight = True
         while q:
             level = [node.val for node in q]
-            ans = level if not isOdd else level[::-1]
+            ans = level if leftToRight else level[::-1]
             res.append(ans)
-            isOdd = not isOdd
+            leftToRight = not leftToRight
             for _ in range(len(q)):
                 node = q.popleft()
                 if node.left:
