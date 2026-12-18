@@ -1,14 +1,12 @@
 class Solution:
     def longestConsecutive(self, nums: list[int]) -> int:
-        # find fisrt elem
-        # travese + 1 if in seen set()
-        seen = set(nums)
+        numsSet = set(nums)
         res = 0
-        for num in list(seen):
-            if num - 1 not in seen:
+        for num in list(numsSet):
+            if num - 1 not in numsSet:
                 length = 0
-                while num in seen:
-                    num += 1
+                while num in numsSet:
                     length += 1
+                    num += 1
                 res = max(res, length)
         return res
