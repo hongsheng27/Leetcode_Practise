@@ -204,6 +204,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2958-length-of-longest-subarray-with-at-most-k-frequency](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2958-length-of-longest-subarray-with-at-most-k-frequency) |
 | [3028-ant-on-the-boundary](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3028-ant-on-the-boundary) |
 | [3413-maximum-coins-from-k-consecutive-bags](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3413-maximum-coins-from-k-consecutive-bags) |
+| [3927-minimize-array-sum-using-divisible-replacements](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3927-minimize-array-sum-using-divisible-replacements) |
 ## Hash Table
 |  |
 | ------- |
@@ -286,6 +287,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2461-maximum-sum-of-distinct-subarrays-with-length-k](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2461-maximum-sum-of-distinct-subarrays-with-length-k) |
 | [2502-design-memory-allocator](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2502-design-memory-allocator) |
 | [2958-length-of-longest-subarray-with-at-most-k-frequency](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2958-length-of-longest-subarray-with-at-most-k-frequency) |
+| [3927-minimize-array-sum-using-divisible-replacements](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3927-minimize-array-sum-using-divisible-replacements) |
 ## String
 |  |
 | ------- |
@@ -591,6 +593,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2235-add-two-integers](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2235-add-two-integers) |
 | [3360-stone-removal-game](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3360-stone-removal-game) |
 | [3870-count-commas-in-range](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3870-count-commas-in-range) |
+| [3927-minimize-array-sum-using-divisible-replacements](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3927-minimize-array-sum-using-divisible-replacements) |
 ## Dynamic Programming
 |  |
 | ------- |
@@ -820,6 +823,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2659-make-array-empty](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2659-make-array-empty) |
 | [2938-separate-black-and-white-balls](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2938-separate-black-and-white-balls) |
 | [3413-maximum-coins-from-k-consecutive-bags](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3413-maximum-coins-from-k-consecutive-bags) |
+| [3927-minimize-array-sum-using-divisible-replacements](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3927-minimize-array-sum-using-divisible-replacements) |
 ## Stack
 |  |
 | ------- |
@@ -1517,4 +1521,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [1071-greatest-common-divisor-of-strings](https://github.com/hongsheng27/Leetcode_Practise/tree/master/1071-greatest-common-divisor-of-strings) |
+## Number Theory
+|  |
+| ------- |
+| [3927-minimize-array-sum-using-divisible-replacements](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3927-minimize-array-sum-using-divisible-replacements) |
 <!---LeetCode Topics End-->
