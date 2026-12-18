@@ -19,7 +19,6 @@ class WordDictionary:
             if i >= len(word):
                 return node.isEnd
             ch = word[i]
-            
             if ch == ".":
                 for val, nei in node.neis.items():
                     if dfs(nei, i + 1):
