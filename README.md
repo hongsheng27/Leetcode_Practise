@@ -589,6 +589,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1281-subtract-the-product-and-sum-of-digits-of-an-integer](https://github.com/hongsheng27/Leetcode_Practise/tree/master/1281-subtract-the-product-and-sum-of-digits-of-an-integer) |
 | [1524-number-of-sub-arrays-with-odd-sum](https://github.com/hongsheng27/Leetcode_Practise/tree/master/1524-number-of-sub-arrays-with-odd-sum) |
 | [2235-add-two-integers](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2235-add-two-integers) |
+| [3360-stone-removal-game](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3360-stone-removal-game) |
 | [3870-count-commas-in-range](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3870-count-commas-in-range) |
 ## Dynamic Programming
 |  |
@@ -1311,6 +1312,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2500-delete-greatest-value-in-each-row](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2500-delete-greatest-value-in-each-row) |
 | [2502-design-memory-allocator](https://github.com/hongsheng27/Leetcode_Practise/tree/master/2502-design-memory-allocator) |
 | [3028-ant-on-the-boundary](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3028-ant-on-the-boundary) |
+| [3360-stone-removal-game](https://github.com/hongsheng27/Leetcode_Practise/tree/master/3360-stone-removal-game) |
 ## Shortest Path
 |  |
 | ------- |
