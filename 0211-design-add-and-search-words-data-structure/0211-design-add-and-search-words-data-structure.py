@@ -1,40 +1,32 @@
-class TrieNode:
+class TriesNode:
     def __init__(self):
-        self.children = {}
+        self.neis = {} # 2: TriesNode
         self.isEnd = False
-    
 class WordDictionary:
     def __init__(self):
-        self.root = TrieNode()
+        self.root = TriesNode()
 
     def addWord(self, word: str) -> None:
-        tail = self.root
-        for w in word:
-            if w not in tail.children:
-                tail.children[w] = TrieNode()
-            tail = tail.children[w]
-        tail.isEnd = True
+        cur = self.root
+        for ch in word:
+            if ch not in cur.neis:
+                cur.neis[ch] = TriesNode()
+            cur = cur.neis[ch]
+        cur.isEnd = True
 
     def search(self, word: str) -> bool:
-        def dfs(index, node):
-            # base case
-            if index == len(word):
+        def dfs(node, i):
+            if i >= len(word):
                 return node.isEnd
-            ch = word[index]
-            if ch == '.':
-                for child in node.children.values():
-                    if dfs(index + 1, child): 
+            ch = word[i]
+            if ch == ".":
+                for val, nei in node.neis.items():
+                    if dfs(nei, i + 1):
                         return True
+            if ch not in node.neis:
                 return False
-            if ch not in node.children: return False
-            return dfs(index + 1, node.children[ch])
-        return dfs(0, self.root)
-            
-
-        
-       
-
-    
+            return dfs(node.neis[ch], i + 1)
+        return dfs(self.root, 0)
 
 
 # Your WordDictionary object will be instantiated and called as such:
