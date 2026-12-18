@@ -18,12 +18,15 @@ class WordDictionary:
         def dfs(node, i):
             if i >= len(word):
                 return node.isEnd
-           
-            for val, nei in node.neis.items():
-                if word[i] == val or word[i] == ".":
+            ch = word[i]
+            
+            if ch == ".":
+                for val, nei in node.neis.items():
                     if dfs(nei, i + 1):
                         return True
-            return False
+            if ch not in node.neis:
+                return False
+            return dfs(node.neis[ch], i + 1)
         return dfs(self.root, 0)
 
 
