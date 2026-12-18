@@ -4,12 +4,13 @@ class Solution:
         # i, nums[i] & 
         r = 0
         res = float('inf')
-        while r < len(nums):
+        n = len(nums)
+        while r < n:
             start = r
-            while r + 1 < len(nums) and nums[r] == nums[r + 1]:
+            while r + 1 < n and nums[r] == nums[r + 1]:
                 r += 1
-            if not (start == r and (r == 0 or r == len(nums) - 1)):
-                price = (len(nums) - (r - start + 1)) * nums[start]
+            if (start, r) != (0, 0) and (start, r) != (n - 1, n - 1):
+                price = (n - (r - start + 1)) * nums[start]
                 res = min(res, price)
             r += 1
         return res
