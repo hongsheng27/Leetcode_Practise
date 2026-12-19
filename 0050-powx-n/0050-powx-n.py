@@ -1,13 +1,17 @@
 class Solution:
     def myPow(self, x: float, n: int) -> float:
-        def recursion(x, n):
-            # base
+        isNegative = False
+        if n < 0:
+            isNegative = True
+           
+        def generate(x, n):
             if n == 0: return 1
             if n % 2:
-                return x * recursion(x * x, n // 2)
-            return recursion(x * x, n // 2)
+                return x * self.myPow(x * x, n // 2)
             
-        if n < 0:
-            return 1 / recursion(x, -n)
-        return recursion(x, n)
-        
+            return self.myPow(x * x, n // 2)
+        if not isNegative: 
+            return generate(x, n)
+        else:
+            n = -n
+            return 1 / generate(x, n)
