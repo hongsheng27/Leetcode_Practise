@@ -1,17 +1,14 @@
 class Solution:
     def trap(self, height: list[int]) -> int:
-        l = 0
-        r = len(height) - 1
-        maxL = height[l]
-        maxR = height[r]
+        stack = []
         res = 0
-        while l < r:
-            if height[l] <= height[r]:
-                maxL = max(maxL, height[l])
-                l += 1
-                res += max(maxL - height[l], 0)
-            else:
-                maxR = max(maxR, height[r])
-                r -= 1
-                res += max(maxR - height[r], 0)
+        for i in range(len(height)):
+            while stack and height[stack[-1]] < height[i]:
+                ground = height[stack.pop()]
+                if stack:
+                    h = min(height[stack[-1]], height[i])
+                    w = i - stack[-1] - 1
+                    res += w * max(0, (h - ground))
+            stack.append(i)
         return res
+
