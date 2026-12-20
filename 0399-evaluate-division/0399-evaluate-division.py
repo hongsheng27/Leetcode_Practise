@@ -1,28 +1,24 @@
 class Solution:
-    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:
+    def calcEquation(self, equations, values, queries):
         adj = defaultdict(list)
-        # adj = {
-        # a: [(b, 3)]
-        # }    
-        for equation, value in zip(equations, values):
+        for i, equation in enumerate(equations):
             first, second = equation
-            adj[first].append((second, value))
-            adj[second].append((first, 1 / value))
-       
-        def dfs(ch, target, visited):
-            # base case
-            if ch not in adj or target not in adj: return -1.0
-            if ch == target: return 1.0
-            visited.add(ch)
-            for nei, value in adj[ch]:
-                if nei in visited: continue
-                total = value * dfs(nei, target, visited)
-                if total > 0: return total
+            adj[first].append((second, values[i]))
+            adj[second].append((first, 1 / values[i]))
             
-            return -1.0
-
+        def dfs(cur, target, visited):
+            if cur == target:
+                return 1.0
+            visited.add(cur)
+            for nei, w in adj[cur]:
+                if nei not in visited:
+                    res = dfs(nei, target, visited)
+                    if res != -1: return w * res
+            return -1
         res = []
-        for first, second in queries:
-            res.append(dfs(first,second, set()))
+        for start, end in queries:
+            if start in adj and end in adj:
+                res.append(dfs(start, end, set()))
+            else:
+                res.append(-1)
         return res
-
