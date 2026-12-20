@@ -3,22 +3,22 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        isTrigger = False
         def reverse(l, r):
             while l < r:
                 nums[l], nums[r] = nums[r], nums[l]
                 l += 1
                 r -= 1
-        for i in range(len(nums) - 2, -1, -1):
-            if nums[i] < nums[i + 1]:
-                for j in range(len(nums) - 1, i, -1):
-                    if nums[j] > nums[i]:
-                        nums[i], nums[j] = nums[j], nums[i]
-                        isTrigger = True
-                        break
-                reverse(i + 1, len(nums) - 1)
-                break
-        if not isTrigger: reverse(0, len(nums) - 1)
+        i = len(nums) - 2
+        while i >= 0 and nums[i] >= nums[i + 1]:
+            i -= 1
+        
+        if i >= 0:
+            j = len(nums) - 1
+            while nums[j] <= nums[i]:
+                j -= 1
+            nums[i], nums[j] = nums[j], nums[i]
+                    
+        reverse(i + 1, len(nums) - 1)
      
         
 
