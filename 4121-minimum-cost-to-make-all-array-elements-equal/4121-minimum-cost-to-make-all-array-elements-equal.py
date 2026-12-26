@@ -1,16 +1,13 @@
 class Solution:
     def minCost(self, nums: list[int]) -> int:
-        # minimal prefix & minimal suffix
-        # i, nums[i] & 
-        r = 0
+        # find continus first, calculate ans
+        # tc: O(N) / sc: O(1)
+        l = r = 0
         res = float('inf')
-        n = len(nums)
-        while r < n:
-            start = r
-            while r + 1 < n and nums[r] == nums[r + 1]:
+        while r < len(nums):
+            while r < len(nums) and nums[r] == nums[l]:
                 r += 1
-            if (start, r) != (0, 0) and (start, r) != (n - 1, n - 1):
-                price = (n - (r - start + 1)) * nums[start]
-                res = min(res, price)
-            r += 1
+            if not (l == 0 and r == 1 or l == len(nums) - 1):
+                res = min(res, nums[l] * (len(nums) - (r - l)))
+            l = r
         return res
