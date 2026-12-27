@@ -23,7 +23,7 @@ class Solution:
             if first not in adj or second not in adj: 
                 res.append(-1)
                 continue
-            res.append(dfs(first, second, set()))
+            res.append(dfs(first, second, {first}))
         return res
 
         
