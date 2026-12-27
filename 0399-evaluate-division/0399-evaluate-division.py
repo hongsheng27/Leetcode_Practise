@@ -1,24 +1,30 @@
 class Solution:
-    def calcEquation(self, equations, values, queries):
+    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:
         adj = defaultdict(list)
-        for i, equation in enumerate(equations):
+        for equation, value in zip(equations, values):
             first, second = equation
-            adj[first].append((second, values[i]))
-            adj[second].append((first, 1 / values[i]))
-            
-        def dfs(cur, target, visited):
-            if cur == target:
-                return 1.0
-            visited.add(cur)
-            for nei, w in adj[cur]:
-                if nei not in visited:
-                    res = dfs(nei, target, visited)
-                    if res != -1: return w * res
+            adj[first].append((second, value))
+            adj[second].append((first, 1 / value))
+
+        def dfs(start, target, visited):
+            # base vase
+            if start == target: return 1
+
+            for nei, weight in adj[start]:
+                if nei in visited: continue
+                visited.add(nei)
+                ans = dfs(nei, target, visited)
+                if ans != -1:
+                    return weight * ans
             return -1
+        
         res = []
-        for start, end in queries:
-            if start in adj and end in adj:
-                res.append(dfs(start, end, set()))
-            else:
+        for first, second in queries:
+            if first not in adj or second not in adj: 
                 res.append(-1)
+                continue
+            res.append(dfs(first, second, set()))
         return res
+
+        
+
